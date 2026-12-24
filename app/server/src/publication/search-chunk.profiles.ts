@@ -30,11 +30,28 @@
  * model: that run fails closed, it never writes into this profile.
  */
 
-/** Frozen by the physical column type: `embedding` is
- *  `fixed_size_list<float32?>[384]`. A profile declaring any other dimension
- *  cannot be stored, so `embeddingProfile()` refuses one before a caller
- *  ever reaches the writer. */
-export const EMBEDDING_DIMENSION = 384;
+function parseEmbeddingDimension(raw: string | undefined): number {
+  if (raw === undefined) return 384;
+  if (!/^[1-9]\d*$/.test(raw)) {
+    throw new Error(
+      `Invalid EMBEDDING_DIMENSIONS=${JSON.stringify(raw)}: expected a positive integer`,
+    );
+  }
+  const value = Number(raw);
+  if (!Number.isSafeInteger(value) || value <= 0) {
+    throw new Error(
+      `Invalid EMBEDDING_DIMENSIONS=${JSON.stringify(raw)}: expected a positive safe integer`,
+    );
+  }
+  return value;
+}
+
+/** Fixed per dataset by the physical column (`embedding` is
+ *  `fixed_size_list<float32?>[<EMBEDDING_DIMENSION>]`), chosen via
+ *  `EMBEDDING_DIMENSIONS` at deploy time (default 384). A profile declaring
+ *  any other dimension cannot be stored, so `embeddingProfile()` refuses one
+ *  before a caller ever reaches the writer. */
+export const EMBEDDING_DIMENSION: number = parseEmbeddingDimension(process.env.EMBEDDING_DIMENSIONS);
 
 /**
  * The SAME env var and default `embed.ts` resolves its Ollama model from

@@ -14,6 +14,7 @@
 
 import { KNOWLEDGE_METHOD_NAMES } from "../knowledge/registry";
 import { PEER_FIELDS } from "../knowledge/registry.peerFields";
+import { ACTIVE_EMBEDDING_PROFILE } from "../publication/search-chunk.profiles";
 
 export const MEMORY_TOOLS = [
   {
@@ -170,8 +171,8 @@ const SEARCH_NOTES: Readonly<Record<string, string>> = Object.freeze({
     " Never fused with semantic results.",
   searchKnowledgeSemantic:
     " Semantic recall: payload {workspace_name, query, limit?, embedding_profile?} (profile defaults to the" +
-    " server's query embedder's own, the active embedding profile id ollama/<EMBEDDING_MODEL, else" +
-    " all-minilm>/384/none; any other profile is refused)." +
+    ` server's query embedder's own, the active embedding profile id ${ACTIVE_EMBEDDING_PROFILE.profile_id};` +
+    " any other profile is refused)." +
     " Answers NODES at their current head revision, nearest READY chunk vector first by squared" +
     " L2 distance; retired and superseded nodes are excluded. coverage is \"partial\" (coverage_reason" +
     " \"candidate_ceiling\") when candidate_ceiling nearest chunks were read and fewer than limit nodes" +

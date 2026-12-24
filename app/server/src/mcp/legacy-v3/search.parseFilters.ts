@@ -1,3 +1,4 @@
+import { EMBEDDING_DIMENSION } from "../../publication/search-chunk.profiles";
 import { CompatError } from "./compat-error";
 import { normalizeProject } from "./normalizeProject";
 
@@ -36,7 +37,7 @@ export function parseFilters(tool: string, args: Record<string, unknown>): { typ
     project = args.project.trim() === "" ? null : normalizeProject(args.project);
   }
   if (args.model !== undefined && args.model !== null) {
-    warnings.push({ code: "argument_ignored", field: "model", detail: "the embedding model is the server's; v3's nomic/qwen3/bge-m3 do not fit the 384-dimension column" });
+    warnings.push({ code: "argument_ignored", field: "model", detail: `the embedding model is the server's; v3's nomic/qwen3/bge-m3 do not fit the ${EMBEDDING_DIMENSION}-dimension column` });
   }
   return { type, project, warnings };
 }
