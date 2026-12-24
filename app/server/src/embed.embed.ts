@@ -4,10 +4,12 @@
 // Deliberately NOT bound into the Lance schema: rows are insertable with
 // `embedding: null` and backfilled later. An embedder outage must not block a write.
 
+import { EMBEDDING_DIMENSION } from "./publication/search-chunk.profiles";
+
 export const OLLAMA_URL = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434";
 // Defaults mirror migrate-py/src/arra_migrate/embeddings.py. Change both or neither.
 export const MODEL = process.env.EMBEDDING_MODEL ?? "all-minilm";
-export const DIMS = Number(process.env.EMBEDDING_DIMENSIONS ?? 384);
+export const DIMS = EMBEDDING_DIMENSION;
 
 // `model` defaults to EMBEDDING_MODEL. The #30 knowledge embedders
 // (`composition.ts`) pass the registry's active profile model here, so the
